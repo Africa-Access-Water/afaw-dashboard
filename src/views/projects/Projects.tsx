@@ -14,6 +14,7 @@ import {
 } from '../../utils/api/projectsService';
 
 const Projects = () => {
+
   const [projects, setProjects] = useState<Project[]>([]);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
@@ -181,18 +182,48 @@ const Projects = () => {
             )}
 
             <h5 className="text-lg font-semibold mb-2">{project.name}</h5>
-            <p className="text-sm mb-2">{project.description}</p>
+            <div className="grid grid-cols-2 gap-2 mb-2">
+              {project.category && (
+                <div className="flex items-center text-xs text-gray-600">
+                  
+                  Category: {project.category}
+                </div>
+              )}
 
-            {project.category && (
-              <p className="text-xs text-gray-600 mb-2">Category: {project.category}</p>
-            )}
+              {project.status !== undefined && (
+                <div
+                  className={`flex items-center text-xs font-bold ${
+                    project.status === 'upcoming'
+                      ? 'text-yellow-500'
+                      : project.status === 'ongoing'
+                      ? 'text-green-600'
+                      : project.status === 'completed'
+                      ? 'text-blue-700'
+                      : project.status === 'draft'
+                      ? 'text-gray-500'
+                      : project.status === 'cancelled'
+                      ? 'text-red-600'
+                      : ''
+                  }`}
+                >
+                  Status: {project.status}
+                </div>
+              )}
 
-            {project.donation_goal !== undefined && (
-              <p className="text-sm font-bold mb-1">Goal: ${project.donation_goal}</p>
-            )}
-            {project.donation_raised !== undefined && (
-              <p className="text-sm text-green-600 mb-2">Raised: ${project.donation_raised}</p>
-            )}
+              {project.donation_goal !== undefined && (
+                <div className="flex items-center text-xs font-bold">
+                  
+                  Goal: ${project.donation_goal}
+                </div>
+              )}
+
+              {project.donation_raised !== undefined && (
+                <div className="flex items-center text-xs text-green-600">
+                  
+                  Raised: ${project.donation_raised}
+                </div>
+              )}
+            </div>
 
             {project.media && project.media.length > 0 && (
               <div className="flex gap-2 flex-wrap mb-2">
@@ -254,6 +285,8 @@ const Projects = () => {
                 )}
 
 
+
+
               </div>
             </div>
 
@@ -286,11 +319,46 @@ const Projects = () => {
                 />
               </div>
 
-              {/* Category */}
-              <div>
-                <Label htmlFor="category" value="Category" />
-                <TextInput id="category" name="category" placeholder="Enter category" />
-              </div>
+              <div className="grid grid-cols-2 gap-4">
+
+                {/* Category */}
+                <div>
+                  <Label htmlFor="category" value="Category" />
+                  <TextInput id="category" name="category" placeholder="Enter category" />
+                </div>
+
+                {/* Status */}
+                  <div>
+                    <Label htmlFor="status" value="Status" />
+                    <select
+                      id="status"
+                      name="status"
+                      defaultValue="draft"
+                      required
+                      className="block w-full rounded border border-gray-300 text-sm text-gray-900 bg-gray-50"
+                    >
+                      <option value="upcoming">
+                        Upcoming &mdash; Project launching soon
+                      </option>
+                      <option value="ongoing">
+                        Ongoing &mdash; Accepting donations
+                      </option>
+                      <option value="completed">
+                        Completed &mdash; Project finished
+                      </option>
+                      <option value="draft">
+                        Draft &mdash; Not visible to public
+                      </option>
+                      <option value="cancelled">
+                        Cancelled &mdash; Project discontinued
+                      </option>
+                    </select>
+                    <small className="text-gray-500 block mt-1">
+                      Status controls project visibility and donation options.
+                    </small>
+                  </div>
+
+                </div>
 
               {/* Donation Goal + Raised */}
               <div className="grid grid-cols-2 gap-4">
@@ -395,15 +463,50 @@ const Projects = () => {
                   />
                 </div>
 
-                {/* Category */}
-                <div>
-                  <Label htmlFor="category" value="Category" />
-                  <TextInput
-                    id="category"
-                    name="category"
-                    defaultValue={selectedProject.category || ''}
-                  />
-                </div>
+                <div className="grid grid-cols-2 gap-4">
+
+                  {/* Category */}
+                  <div>
+                    <Label htmlFor="category" value="Category" />
+                    <TextInput
+                      id="category"
+                      name="category"
+                      defaultValue={selectedProject.category || ''}
+                    />
+                  </div>
+
+                  {/* Status */}
+                    <div>
+                      <Label htmlFor="status" value="Status" />
+                      <select
+                        id="status"
+                        name="status"
+                        defaultValue={selectedProject.status || ''}
+                        required
+                        className="block w-full rounded border border-gray-300 text-sm text-gray-900 bg-gray-50"
+                      >
+                        <option value="upcoming">
+                          Upcoming &mdash; Project launching soon
+                        </option>
+                        <option value="ongoing">
+                          Ongoing &mdash; Accepting donations
+                        </option>
+                        <option value="completed">
+                          Completed &mdash; Project finished
+                        </option>
+                        <option value="draft">
+                          Draft &mdash; Not visible to public
+                        </option>
+                        <option value="cancelled">
+                          Cancelled &mdash; Project discontinued
+                        </option>
+                      </select>
+                      <small className="text-gray-500 block mt-1">
+                        Status controls project visibility and donation options.
+                      </small>
+                    </div>
+
+                 </div>
 
                 {/* Donation Goal / Raised */}
                 <div className="grid grid-cols-2 gap-4">

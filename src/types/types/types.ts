@@ -3,6 +3,7 @@ export interface Project {
   name: string;
   description: string;
   category?: string | null;
+  status?: string | null;
   donation_goal?: number | null;
   donation_raised?: number | null;
   cover_image?: string | null;   // URL returned by the server
