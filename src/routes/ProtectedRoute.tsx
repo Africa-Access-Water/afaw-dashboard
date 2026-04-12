@@ -2,22 +2,40 @@
 import { Navigate } from "react-router-dom";
 import { getCurrentUser } from "src/utils/api/authService";
 
+type Role = 'admin' | 'manager' | 'contributor';
+
 interface ProtectedRouteProps {
   children: JSX.Element;
+  requiredRole?: Role;
 }
 
-const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
-  const currentUser = getCurrentUser();
+const ROLE_HIERARCHY: Record<Role, number> = {
+  admin: 3,
+  manager: 2,
+  contributor: 1,
+};
 
-  // Check if a user exists and has a valid token
-  const isAuthenticated = currentUser && currentUser.token;
+const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
+  const currentUser = getCurrentUser();
+  const isAuthenticated = Boolean(currentUser && currentUser.token);
 
   if (!isAuthenticated) {
-    // Redirect to login if not authenticated
     return <Navigate to="/auth/login" replace />;
   }
 
-  // If authenticated, render the child components
+  if (requiredRole) {
+    const rawRole = (currentUser?.user?.role || 'contributor').toLowerCase();
+    const normalizedRole = (['admin', 'manager', 'contributor'].includes(rawRole)
+      ? rawRole
+      : 'contributor') as Role;
+    const userLevel = ROLE_HIERARCHY[normalizedRole] ?? 0;
+    const requiredLevel = ROLE_HIERARCHY[requiredRole];
+
+    if (userLevel < requiredLevel) {
+      return <Navigate to="/dashboard" replace />;
+    }
+  }
+
   return children;
 };
 

@@ -38,6 +38,21 @@ interface DonationSummary {
   }>;
 }
 
+interface SubscriptionExportData {
+  id: number;
+  donor_name: string;
+  donor_email: string;
+  amount: number;
+  currency: string;
+  interval: string;
+  status: string;
+  project_name?: string | null;
+  next_billing_date?: string | null;
+  created_at: string;
+  total_donated?: number;
+  payment_count?: number;
+}
+
 export class CSVService {
   /**
    * Generate professional header for CSV exports
@@ -417,7 +432,67 @@ export class CSVService {
     this.downloadCSV(csvContent, filename);
   }
 
+  /**
+   * Export subscriptions overview to CSV
+   */
+  static exportSubscriptionsCSV(subscriptions: SubscriptionExportData[]): void {
+    const headers = [
+      'Subscription ID',
+      'Donor Name',
+      'Donor Email',
+      'Status',
+      'Recurring Amount',
+      'Interval',
+      'Currency',
+      'Project',
+      'Next Billing Date',
+      'Created Date',
+      'Payments Collected',
+      'Total Donated'
+    ];
+
+    const csvData = subscriptions.map((subscription) => ({
+      'Subscription ID': subscription.id,
+      'Donor Name': subscription.donor_name || 'Unknown donor',
+      'Donor Email': subscription.donor_email || '—',
+      Status: subscription.status,
+      'Recurring Amount': subscription.amount?.toFixed(2) ?? '0.00',
+      Interval: subscription.interval,
+      Currency: subscription.currency?.toUpperCase() ?? 'USD',
+      Project: subscription.project_name || 'General Fund',
+      'Next Billing Date': subscription.next_billing_date
+        ? new Date(subscription.next_billing_date).toLocaleDateString()
+        : '—',
+      'Created Date': subscription.created_at
+        ? new Date(subscription.created_at).toLocaleDateString()
+        : '—',
+      'Payments Collected': subscription.payment_count ?? 0,
+      'Total Donated': subscription.total_donated?.toFixed(2) ?? '0.00'
+    }));
+
+    const timeline = subscriptions
+      .map((subscription) => new Date(subscription.created_at))
+      .filter((date) => !Number.isNaN(date.getTime()))
+      .sort((a, b) => a.getTime() - b.getTime());
+
+    const dateRange = timeline.length
+      ? {
+          start: timeline[0].toISOString().split('T')[0],
+          end: timeline[timeline.length - 1].toISOString().split('T')[0]
+        }
+      : undefined;
+
+    const header = this.generateHeader('Subscriptions Export', dateRange, subscriptions.length);
+    const csvContent = header + '\n' + this.arrayToCSV(csvData, headers);
+    const filename = `subscriptions-export-${new Date().toISOString().split('T')[0]}.csv`;
+    this.downloadCSV(csvContent, filename);
+  }
 }
+
+
+
+
+
 
 
 

@@ -8,6 +8,7 @@ import Donors from 'src/views/donors/Donors';
 import Posts from 'src/views/posts/Posts';
 import Team from 'src/views/team/Team';
 import Projects from 'src/views/projects/Projects';
+import Subscriptions from 'src/views/subscriptions/Subscriptions';
 import ProtectedRoute from './ProtectedRoute';
 import PublicRoute from './PublicRoute';
 
@@ -65,6 +66,13 @@ const Router = [
         path: '/donations', exact: true, element: (
           <ProtectedRoute>
             <Donations />
+          </ProtectedRoute>
+        )
+      },
+      {
+        path: '/subscriptions', exact: true, element: (
+          <ProtectedRoute requiredRole="admin">
+            <Subscriptions />
           </ProtectedRoute>
         )
       },

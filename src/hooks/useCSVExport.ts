@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CSVService } from '../utils/csv/csvService';
+import { SubscriptionSummary } from '../utils/api/subscriptionService';
 
 interface DonationData {
   id: number;
@@ -82,6 +83,35 @@ export const useCSVExport = () => {
     }
   };
 
+  const exportSubscriptions = async (subscriptions: SubscriptionSummary[]) => {
+    try {
+      setIsExporting(true);
+      setError(null);
+      CSVService.exportSubscriptionsCSV(
+        subscriptions.map((subscription) => ({
+          id: subscription.id,
+          donor_name: subscription.donor_name,
+          donor_email: subscription.donor_email,
+          amount: subscription.amount,
+          currency: subscription.currency,
+          interval: subscription.interval,
+          status: subscription.status,
+          project_name: subscription.project_name,
+          next_billing_date: subscription.next_billing_date,
+          created_at: subscription.created_at,
+          total_donated: subscription.total_donated,
+          payment_count: subscription.payment_count
+        }))
+      );
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to export subscriptions';
+      setError(errorMessage);
+      console.error('CSV export error:', err);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
 
   return {
     isExporting,
@@ -90,6 +120,7 @@ export const useCSVExport = () => {
     exportDonors,
     exportSummaryReport,
     exportMonthlyTrends,
+    exportSubscriptions,
     clearError: () => setError(null)
   };
 };
