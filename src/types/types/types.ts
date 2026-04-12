@@ -2,6 +2,7 @@ export interface Project {
   id: number;
   name: string;
   description: string;
+  details?: string | null;
   category?: string | null;
   donation_goal?: number | null;
   donation_raised?: number | null;

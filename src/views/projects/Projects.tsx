@@ -215,7 +215,10 @@ const Projects = () => {
                   size={20}
                   onClick={(e) => {
                     e.stopPropagation(); // prevent modal open
-                    setSelectedProject(project);
+                    setSelectedProject({
+                      ...project,
+                      mediaToRemove: [],
+                    });
                     setShowEditModal(true);
                   }}
                 />
@@ -275,12 +278,24 @@ const Projects = () => {
 
               {/* Description */}
               <div>
-                <Label htmlFor="description" value="Description" />
+                <Label htmlFor="description" value="Description (Teaser)" />
                 <textarea
                   id="description"
                   name="description"
-                  placeholder="Enter project description"
+                  placeholder="Enter project teaser (3-4 lines)"
                   required
+                  className="block w-full rounded border border-gray-300 text-sm text-gray-900 bg-gray-50"
+                  rows={4}
+                />
+              </div>
+
+              {/* Details (Markdown) */}
+              <div>
+                <Label htmlFor="details" value="Details (Markdown)" />
+                <textarea
+                  id="details"
+                  name="details"
+                  placeholder="Enter full project details in Markdown format"
                   className="block w-full rounded border border-gray-300 text-sm text-gray-900 bg-gray-50"
                   rows={12}
                 />
@@ -384,12 +399,24 @@ const Projects = () => {
 
                 {/* Description */}
                 <div>
-                  <Label htmlFor="description" value="Description" />
+                  <Label htmlFor="description" value="Description (Teaser)" />
                   <textarea
                     id="description"
                     name="description"
                     defaultValue={selectedProject.description}
                     required
+                    className="block w-full rounded border border-gray-300 text-sm text-gray-900 bg-gray-50"
+                    rows={4}
+                  />
+                </div>
+
+                {/* Details (Markdown) */}
+                <div>
+                  <Label htmlFor="details" value="Details (Markdown)" />
+                  <textarea
+                    id="details"
+                    name="details"
+                    defaultValue={selectedProject.details || ''}
                     className="block w-full rounded border border-gray-300 text-sm text-gray-900 bg-gray-50"
                     rows={12}
                   />
