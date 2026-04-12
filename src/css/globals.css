@@ -349,8 +349,10 @@
     @apply hover:text-primary
   }
 
-
-
-
-
+  /* Allow Flowbite dropdowns to overflow outside SimpleBar */
+  .subscriptions-simplebar .simplebar-mask,
+  .subscriptions-simplebar .simplebar-content-wrapper,
+  .subscriptions-simplebar .simplebar-content {
+    overflow: visible !important;
+  }
 }

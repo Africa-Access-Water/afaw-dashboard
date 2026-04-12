@@ -3,15 +3,36 @@ import { ChildItem } from "../Sidebaritems";
 import { Sidebar } from "flowbite-react";
 import { Icon } from "@iconify/react";
 import { Link, useLocation } from "react-router";
+import { getCurrentUser } from "../../../../utils/api/authService";
 
+type Role = 'admin' | 'manager' | 'contributor';
 
+const ROLE_HIERARCHY: Record<Role, number> = {
+  admin: 3,
+  manager: 2,
+  contributor: 1,
+};
+
+const ROLE_KEYS: Role[] = ['admin', 'manager', 'contributor'];
 
 interface NavItemsProps {
   item: ChildItem;
 }
+
 const NavItems: React.FC<NavItemsProps> = ({ item }) => {
   const location = useLocation();
   const pathname = location.pathname;
+  const currentUser = getCurrentUser();
+  const rawRole = (currentUser?.user?.role || '').toLowerCase();
+  const normalizedRole = ROLE_KEYS.includes(rawRole as Role) ? (rawRole as Role) : null;
+
+  if (item.requiredRole) {
+    const requiredLevel = ROLE_HIERARCHY[item.requiredRole];
+    const userLevel = normalizedRole ? ROLE_HIERARCHY[normalizedRole] : 0;
+    if (userLevel < requiredLevel) {
+      return null;
+    }
+  }
 
   return (
     <>

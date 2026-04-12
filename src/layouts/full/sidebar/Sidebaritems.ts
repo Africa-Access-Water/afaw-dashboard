@@ -6,6 +6,7 @@ export interface ChildItem {
   item?: any;
   url?: any;
   color?: string;
+  requiredRole?: 'admin' | 'manager' | 'contributor';
 }
 
 export interface MenuItem {
@@ -53,6 +54,13 @@ const SidebarContent: MenuItem[] = [
         icon: "solar:users-group-rounded-outline",
         id: uniqueId(),
         url: "/donors",
+      },
+      {
+        name: "Subscriptions",
+        icon: "solar:refresh-linear",
+        id: uniqueId(),
+        url: "/subscriptions",
+        requiredRole: 'admin',
       },
     ],
   },
