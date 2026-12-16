@@ -42,7 +42,15 @@ export const updateProject = async (id: number, formData: FormData): Promise<Pro
   return res.data;
 };
 
-// DELETE a Project
+// RESTORE a deleted Project (comes back as a draft)
+export const restoreProject = async (id: number): Promise<{ message: string }> => {
+  const res = await axios.post<{ message: string }>(`${API_URL}/${id}/restore`, null, {
+    headers: getAuthHeader(),
+  });
+  return res.data;
+};
+
+// DELETE a Project (the API marks it as deleted and keeps its data)
 export const deleteProject = async (
   id: number
 ): Promise<{ message: string }> => {
