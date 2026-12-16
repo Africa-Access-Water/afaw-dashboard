@@ -3,6 +3,7 @@ interface DonationData {
   name: string;
   email: string;
   amount: number;
+  currency?: string;
   message?: string;
   created_at: string;
   method: string;
@@ -19,6 +20,7 @@ interface OrganizationInfo {
 }
 
 import { API_BASE_URL } from '../../config';
+import getAuthHeader from './getAuthHeader';
 
 /**
  * Core PDF API functions
@@ -30,7 +32,7 @@ export const generateDonationReceipt = async (
   try {
     const response = await fetch(`${API_BASE_URL}/api/pdf/download-receipt`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
       body: JSON.stringify({ ...donation, organizationInfo }),
     });
 
@@ -61,7 +63,7 @@ export const generateDonationReceiptBlob = async (
   try {
     const response = await fetch(`${API_BASE_URL}/api/pdf/download-receipt`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
       body: JSON.stringify({ ...donation, organizationInfo }),
     });
 
