@@ -24,13 +24,13 @@ const DonationsTable: React.FC<DonationsTableProps> = ({
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState('');
-  const [filterValues, setFilterValues] = useState<Record<string, any>>({ status: 'completed' });
+  const [filterValues, setFilterValues] = useState<Record<string, any>>({});
   const [projects, setProjects] = useState<Array<{id: number, name: string}>>([]);
   const userIsAdmin = isAdmin();
   
   // Separate state for applied filters (what's actually used for filtering)
   const [appliedSearchValue, setAppliedSearchValue] = useState('');
-  const [appliedFilterValues, setAppliedFilterValues] = useState<Record<string, any>>({ status: 'completed' });
+  const [appliedFilterValues, setAppliedFilterValues] = useState<Record<string, any>>({});
 
   // Fetch projects for dropdown
   useEffect(() => {
@@ -165,9 +165,9 @@ const DonationsTable: React.FC<DonationsTableProps> = ({
   };
 
   const handleClearFilters = () => {
-    setFilterValues({ status: 'completed' });
+    setFilterValues({});
     setSearchValue('');
-    setAppliedFilterValues({ status: 'completed' });
+    setAppliedFilterValues({});
     setAppliedSearchValue('');
   };
 
