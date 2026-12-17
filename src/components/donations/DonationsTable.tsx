@@ -298,6 +298,7 @@ const DonationsTable: React.FC<DonationsTableProps> = ({
                             name: donation.donor_name || 'Unknown',
                             email: donation.donor_email || '',
                             amount: donation.amount,
+                            currency: donation.currency,
                             message: `Donation for ${donation.project_name || 'General Fund'}`,
                             created_at: donation.created_at,
                             transaction_id: donation.stripe_payment_intent,

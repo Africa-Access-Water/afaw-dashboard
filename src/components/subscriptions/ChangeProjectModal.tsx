@@ -13,6 +13,7 @@ interface ChangeProjectModalProps {
 interface ProjectOption {
   id: number;
   name: string;
+  status?: string;
 }
 
 const ChangeProjectModal = ({
@@ -34,7 +35,12 @@ const ChangeProjectModal = ({
       try {
         setLoadingProjects(true);
         const projectData = await fetchProjects();
-        setProjects(projectData);
+        // Only ongoing projects accept donations; keep the current one so it stays selected
+        setProjects(
+          projectData.filter(
+            (p: ProjectOption) => p.status === 'ongoing' || p.id === subscription.project_id
+          )
+        );
       } catch (err) {
         console.error('Failed to load projects', err);
       } finally {
@@ -45,7 +51,7 @@ const ChangeProjectModal = ({
     if (open) {
       loadProjects();
     }
-  }, [open]);
+  }, [open, subscription.project_id]);
 
   useEffect(() => {
     setSelectedProject(subscription.project_id ? String(subscription.project_id) : '');

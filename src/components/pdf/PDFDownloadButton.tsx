@@ -7,6 +7,7 @@ interface DonationData {
   name: string;
   email: string;
   amount: number;
+  currency?: string;
   message?: string;
   created_at: string;
   method: string;
